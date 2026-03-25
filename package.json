@@ -3,7 +3,7 @@
   "displayName": "Toggle Hidden Files",
   "icon": "resources/icons/extension-icon.png",
   "description": "Toggle boolean values inside the user-level files.exclude setting across VS Code and compatible IDEs.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "Purp1e",
   "author": {
     "name": "Purp1e"
@@ -34,7 +34,7 @@
   ],
   "type": "commonjs",
   "engines": {
-    "vscode": "^1.110.0"
+    "vscode": "^1.100.0"
   },
   "categories": [
     "Other"
@@ -115,7 +115,7 @@
   },
   "devDependencies": {
     "@types/node": "^24.6.0",
-    "@types/vscode": "^1.105.0",
+    "@types/vscode": "^1.100.0",
     "@vscode/test-electron": "^2.5.2",
     "@vscode/vsce": "^3.6.2",
     "mocha": "^11.7.2",
