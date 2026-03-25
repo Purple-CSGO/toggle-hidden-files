@@ -1,0 +1,126 @@
+{
+  "name": "toggle-hidden-files",
+  "displayName": "Toggle Hidden Files",
+  "icon": "resources/icons/extension-icon.png",
+  "description": "Toggle boolean values inside the user-level files.exclude setting across VS Code and compatible IDEs.",
+  "version": "0.1.0",
+  "publisher": "Purp1e",
+  "author": {
+    "name": "Purp1e"
+  },
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/Purple-CSGO/toggle-hidden-files#readme",
+  "bugs": {
+    "url": "https://github.com/Purple-CSGO/toggle-hidden-files/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Purple-CSGO/toggle-hidden-files.git"
+  },
+  "keywords": [
+    "vscode",
+    "extension",
+    "files.exclude",
+    "explorer",
+    "toggle",
+    "settings"
+  ],
+  "files": [
+    "dist",
+    "resources",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "commonjs",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Toggle Hidden Files",
+      "properties": {
+        "toggleHiddenFiles.showStatusBarLabel": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the Hidden/Shown text next to the status bar icon."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "toggleHiddenFiles.toggle",
+        "title": "Toggle Hidden Files",
+        "category": "Toggle Hidden Files"
+      },
+      {
+        "command": "toggleHiddenFiles.hideAll",
+        "title": "Hide Excluded Files",
+        "category": "Toggle Hidden Files",
+        "icon": {
+          "light": "resources/eye-closed-light.svg",
+          "dark": "resources/eye-closed-dark.svg"
+        }
+      },
+      {
+        "command": "toggleHiddenFiles.showAll",
+        "title": "Show Excluded Files",
+        "category": "Toggle Hidden Files",
+        "icon": {
+          "light": "resources/eye-light.svg",
+          "dark": "resources/eye-dark.svg"
+        }
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "toggleHiddenFiles.showAll",
+          "when": "view == workbench.explorer.fileView && toggleHiddenFiles.isHidden",
+          "group": "navigation@20"
+        },
+        {
+          "command": "toggleHiddenFiles.hideAll",
+          "when": "view == workbench.explorer.fileView && !toggleHiddenFiles.isHidden",
+          "group": "navigation@20"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "toggleHiddenFiles.toggle"
+        },
+        {
+          "command": "toggleHiddenFiles.hideAll"
+        },
+        {
+          "command": "toggleHiddenFiles.showAll"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "bunx tsc -p ./tsconfig.json",
+    "watch": "bunx tsc -w -p ./tsconfig.json",
+    "test": "bun test ./test",
+    "test:vscode": "bun run compile && node ./test-vscode/runTest.cjs",
+    "package": "bunx @vscode/vsce package --allow-star-activation",
+    "check": "bun run compile && bun run test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "@types/vscode": "^1.105.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.2",
+    "mocha": "^11.7.2",
+    "typescript": "^5.9.3",
+    "vscode": "^1.1.37"
+  },
+  "dependencies": {}
+}

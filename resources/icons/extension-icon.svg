@@ -1,0 +1,43 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="32" y1="28" x2="226" y2="228" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10233D"/>
+      <stop offset="1" stop-color="#0A1627"/>
+    </linearGradient>
+    <linearGradient id="folderFill" x1="58" y1="72" x2="186" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD36A"/>
+      <stop offset="1" stop-color="#F2A93B"/>
+    </linearGradient>
+    <linearGradient id="eyeStroke" x1="120" y1="98" x2="215" y2="184" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7FBFF"/>
+      <stop offset="1" stop-color="#C7DCF6"/>
+    </linearGradient>
+    <filter id="shadow" x="36" y="42" width="164" height="156" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="8"/>
+      <feGaussianBlur stdDeviation="10"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0156863 0 0 0 0 0.0666667 0 0 0 0 0.129412 0 0 0 0.34 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_2"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_2" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)"/>
+  <circle cx="205" cy="55" r="18" fill="#173457" opacity="0.8"/>
+  <circle cx="53" cy="196" r="14" fill="#132843" opacity="0.8"/>
+
+  <g filter="url(#shadow)">
+    <path d="M58 88C58 79.1634 65.1634 72 74 72H107.418C111.917 72 116.219 73.8952 119.25 77.221L130.48 89.5465C132 91.215 134.151 92.1667 136.408 92.1667H170C178.837 92.1667 186 99.3301 186 108.167V164C186 172.837 178.837 180 170 180H74C65.1634 180 58 172.837 58 164V88Z" fill="url(#folderFill)"/>
+    <path d="M58 101.5C58 92.6634 65.1634 85.5 74 85.5H170C178.837 85.5 186 92.6634 186 101.5V110H58V101.5Z" fill="#FFE08B"/>
+    <path d="M74 72H108.803C112.964 72 116.957 73.6227 119.935 76.5294L133.672 89.9372C135.177 91.4064 137.196 92.2292 139.299 92.2292H186" stroke="#FFF2C3" stroke-width="9" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <g transform="translate(118 98)">
+    <circle cx="52" cy="52" r="50" fill="#0D1E33" stroke="#2D4E78" stroke-width="4"/>
+    <path d="M15 52C22.5 39.5 35.8 31 52 31C68.2 31 81.5 39.5 89 52C81.5 64.5 68.2 73 52 73C35.8 73 22.5 64.5 15 52Z" stroke="url(#eyeStroke)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="52" cy="52" r="12" fill="#E8F3FF"/>
+    <path d="M25 86L81 18" stroke="#6EE7D8" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>
